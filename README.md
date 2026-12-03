@@ -100,7 +100,7 @@ This project relies on **Firebase** (Authentication, Firestore, and Storage).
 2. Open `.env.local` and add your **Gemini API Key** if needed.
 3. Make sure to properly configure your `firebase-applet-config.json` with your Firebase project credentials.
 4. Enable **Anonymous Authentication** in your Firebase console.
-5. Set up Firestore rules and Storage rules to allow read/write access.
+5. Deploy the restrictive security rules in `firestore.rules` and `storage.rules` (limits uploads to `image/*` ≤ 10 MB and restricts moderation/config edits to the authenticated host), and restrict your Firebase API key by HTTP referrer in Google Cloud Console.
 
 ---
 

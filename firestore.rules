@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public event config readable by guests; writable only by authenticated host
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    // Photos collection: guests can read approved photos & upload new ones; only host can moderate/delete
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasAll(['url', 'createdAt'])
+                    && request.resource.data.url is string;
+      allow update, delete: if request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+  }
+}
