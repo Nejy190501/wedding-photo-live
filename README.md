@@ -32,8 +32,6 @@
 
 <br/>
 
-> **Note:** This project was developed with the help of AI (Google Gemini). 🤖✨
-
 ---
 
 ## 📸 About the Project
